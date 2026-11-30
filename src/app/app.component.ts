@@ -12,8 +12,6 @@ import { SearchFormOptions } from './shared/search-form/search-form-options';
 
 import { TitleManagerService } from './shared/title-manager.service';
 
-import { RouterHistoryService } from './shared/services/router-history.service';
-
 import { BaseComponent } from './shared/base.component';
 import { UserSettingsManagerService } from './user-settings/user-settings-manager.service';
 
@@ -35,7 +33,6 @@ import { Nullable } from './app.global-state'; // for Nullable type
 
 export class AppComponent extends BaseComponent {
     router = inject(Router);
-    private routerHistoryService = inject(RouterHistoryService);
     private feedbackService = inject(FeedbackService);
     private searchFormService = inject(SearchFormService);
     private titleManagerService = inject(TitleManagerService);
@@ -70,10 +67,6 @@ export class AppComponent extends BaseComponent {
     public myClipsTitleMaxLength: number = 140;
     public myClipsTitleLengthHelper: string = "lengthLimitInfoForMyClipsTitle"; // ID for which char count in title is given
     public myClipsURLCopyActionFresh: boolean = false;
-
-    // Via RouterHistoryService
-    previousUrlViaRouterHistoryService$ = this.routerHistoryService.previousUrl$;
-    currentUrlViaRouterHistoryService$ = this.routerHistoryService.currentUrl$;
 
     constructor() {
 

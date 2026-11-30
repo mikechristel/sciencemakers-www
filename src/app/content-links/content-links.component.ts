@@ -7,7 +7,6 @@ import { PlaylistManagerService } from '../playlist-manager/playlist-manager.ser
 import { Playlist } from '../playlist-manager/playlist';
 import { FeedbackService } from '../feedback/feedback.service';
 import { WindowService } from '../shared/services/window.service';
-import { RouterHistoryService } from '../shared/services/router-history.service';
 import { TitleManagerService } from '../shared/title-manager.service';
 
 import { BaseComponent } from '../shared/base.component';
@@ -27,7 +26,6 @@ export class ContentLinksComponent extends BaseComponent implements OnInit, Afte
     private router = inject(Router);
     private feedbackService = inject(FeedbackService);
     private windowService = inject(WindowService);
-    private routerHistoryService = inject(RouterHistoryService);
     private playlistManagerService = inject(PlaylistManagerService);
     private userSettingsManagerService = inject(UserSettingsManagerService);
     private titleManagerService = inject(TitleManagerService);
@@ -44,13 +42,9 @@ export class ContentLinksComponent extends BaseComponent implements OnInit, Afte
     public myClips!: Playlist[]; // needs to be public as it is seen/used in the .html template - will be set via playlistManagerService
     myClipsWithCountMsg!: string;
 
-    priorRoute!: string; // used to compute extraDetailsOnPriorRoute - will be set via routerHistoryService
-    extraDetailsOnPriorRoute!: string; // used to decorate further the "Back" button label
-
     constructor() {
 
         super(); // for BaseComponent extension (brought in to cleanly unsubscribe from subscriptions)
-        const routerHistoryService = this.routerHistoryService;
         const playlistManagerService = this.playlistManagerService;
         const userSettingsManagerService = this.userSettingsManagerService;
 
@@ -66,41 +60,6 @@ export class ContentLinksComponent extends BaseComponent implements OnInit, Afte
             this.setMyClipsCountMessage();
             this.changeDetectorRef.markForCheck(); // trigger UI update in Angular 21 zoneless world
         });
-
-        routerHistoryService.previousUrl$.pipe(takeUntil(this.ngUnsubscribe)).subscribe((value) => {
-            this.priorRoute = value;
-            this.setBackButtonDetail();
-            this.changeDetectorRef.markForCheck(); // trigger UI update in Angular 21 zoneless world
-        });
-    }
-
-    setBackButtonDetail() {
-        this.extraDetailsOnPriorRoute = ""; // will hopefully get more detailed
-        // !!!TBD!!! Perhaps use string constants rather than literals here and in html renderings for consistency between titles and routes.
-        if (this.priorRoute && this.priorRoute.length > 0) {
-            if (this.priorRoute.startsWith("/home"))
-                this.extraDetailsOnPriorRoute = " to Home";
-            else if (this.priorRoute.startsWith("/all;q=")) // FYI must test specific before the general "Maker Directory"
-                this.extraDetailsOnPriorRoute = " to Biography Set";
-            else if (this.priorRoute.startsWith("/all"))
-                this.extraDetailsOnPriorRoute = " to Maker Directory";
-            else if (this.priorRoute.startsWith("/tag"))
-                this.extraDetailsOnPriorRoute = " to Topic Search";
-            else if (this.priorRoute.startsWith("/settings"))
-                this.extraDetailsOnPriorRoute = " to Settings";
-            else if (this.priorRoute.startsWith("/stories/4")) // FYI must test this specific story set before general one
-                this.extraDetailsOnPriorRoute = " to My Clips";
-            else if (this.priorRoute.startsWith("/stories/"))
-                this.extraDetailsOnPriorRoute = " to Story Set";
-            else if (this.priorRoute.startsWith("/help"))
-                this.extraDetailsOnPriorRoute = " to Help";
-            else if (this.priorRoute.startsWith("/storiesForBio"))
-                this.extraDetailsOnPriorRoute = " to Biography";
-            else if (this.priorRoute.startsWith("/story/"))
-                this.extraDetailsOnPriorRoute = " to Story";
-            else if (this.priorRoute.startsWith("/search"))
-                this.extraDetailsOnPriorRoute = " to Search";
-        }
     }
 
     ngOnInit() {
@@ -142,9 +101,6 @@ export class ContentLinksComponent extends BaseComponent implements OnInit, Afte
 
     goBack($event: MouseEvent): void {
         $event.preventDefault();
-
-        // !!!TBD!!! FYI, as needed this.routerHistoryService.previousUrl holds this route where we
-        // head back to; see router-history for context and credit with RouterHistoryService sourced like WindowService
 
         this.windowService.nativeWindow.history.back();
     }

@@ -635,9 +635,6 @@ export class StoryComponent extends BaseComponent implements OnInit {
     goBack($event: MouseEvent): void {
         $event.preventDefault();
 
-        // !!!TBD!!! FYI, as needed this.routerHistoryService.previousUrl holds this route where we
-        // head back to; see router-history for context and credit with RouterHistoryService sourced like WindowService
-
         this.windowService.nativeWindow.history.back();
     }
 }
