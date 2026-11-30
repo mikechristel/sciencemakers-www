@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 
 import { ActivatedRoute, Router, Params, RouterLink, RouterLinkActive } from '@angular/router';
 
@@ -11,6 +11,7 @@ import { FocusMeDirective } from '../shared/focus-me.directive'; // used to read
     selector: 'thda-not-found',
     templateUrl: './not-found.component.html',
     styleUrls: ['./home.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FocusMeDirective, RouterLink, RouterLinkActive]
 })
 export class RouteNotFoundComponent extends ThinBaseComponent implements OnInit {

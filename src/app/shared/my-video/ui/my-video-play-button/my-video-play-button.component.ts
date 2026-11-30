@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, EventEmitter, HostListener, Input, OnDestroy, Output, Renderer2, inject, input } from "@angular/core";
+import { AfterViewInit, Component, EventEmitter, HostListener, Input, OnDestroy, Output, Renderer2, inject, input, ChangeDetectionStrategy } from "@angular/core";
 
 import { EventHandler } from "../../interfaces/event-handler.interface";
 import { EventService } from "../../services/event.service";
@@ -9,6 +9,7 @@ import { EventService } from "../../services/event.service";
     selector: "my-video-play-button",
     templateUrl: "./my-video-play-button.component.html",
     styleUrls: ["./my-video-play-button.component.scss"],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: []
 })
 

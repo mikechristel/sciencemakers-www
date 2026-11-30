@@ -1,4 +1,4 @@
-import { Component, OnInit, AfterViewChecked, inject, viewChild, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, AfterViewChecked, inject, viewChild, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntil } from "rxjs/operators";
 
 import { ActivatedRoute, Params } from '@angular/router';
@@ -20,6 +20,7 @@ import { FocusMeDirective } from '../shared/focus-me.directive'; // used to read
     selector: 'thda-search-simple',
     templateUrl: './search-simple.component.html',
     styleUrls: ['./search-simple.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FocusMeDirective, SearchFormComponent]
 })
 export class SearchSimpleComponent extends BaseComponent implements OnInit, AfterViewChecked {

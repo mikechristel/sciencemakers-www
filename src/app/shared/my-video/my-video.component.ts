@@ -21,7 +21,7 @@
 // protected currentTimeForUI = signal('0:00');
 // protected currentDurationForUI = signal('0:00');
 // <p class="playtime">{{ currentTimeForUI() + ' / ' + currentDurationForUI() }}</p>
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnChanges, OnDestroy, Output, Renderer2, SimpleChanges, ViewChild, OnInit, inject, input, signal } from "@angular/core";
+import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnChanges, OnDestroy, Output, Renderer2, SimpleChanges, ViewChild, OnInit, inject, input, signal, ChangeDetectionStrategy } from "@angular/core";
 
 import { EventHandler } from "./interfaces/event-handler.interface";
 import { EventService } from "./services/event.service";
@@ -42,6 +42,7 @@ import { MyVideoSpinnerComponent } from "./ui/my-video-spinner/my-video-spinner.
     selector: 'my-video',
     templateUrl: './my-video.component.html',
     styleUrls: ['./my-video.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [MyVideoPlayButtonComponent, MyVideoRewindButtonComponent, MyVideoFastForwardButtonComponent, MyVideoClosedCaptionButtonComponent, MyVideoSpinnerComponent]
 })
 

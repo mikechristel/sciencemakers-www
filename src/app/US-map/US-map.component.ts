@@ -1,4 +1,4 @@
-import { Component, Input, input, OnChanges, inject, signal } from '@angular/core';
+import { Component, Input, input, OnChanges, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { USMapDistribution } from './US-map-distribution';
 import { USMapKeyColorBlock } from './US-map-key-color-block';
 import { MapBucket } from './map-bucket';
@@ -13,6 +13,7 @@ import { MyPanelComponent } from '../shared/my-panel/my-panel.component';
     selector: 'us-map',
     templateUrl: './US-map.component.html',
     styleUrls: ['./US-map.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FocusMeDirective, MyPanelComponent]
 })
 

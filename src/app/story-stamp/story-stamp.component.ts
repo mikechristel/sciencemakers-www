@@ -1,4 +1,4 @@
-﻿import { Component, Input, input } from '@angular/core';
+﻿import { Component, Input, input, ChangeDetectionStrategy } from '@angular/core';
 // NOTE: Input is original, input new but "ng generate @angular/core:signal-input-migration" (March 2025) could not fully remove Input: both needed from the core.
 
 import { StoryDocument } from '../storyset/story-document';
@@ -14,6 +14,7 @@ import { ScrollToMeDirective } from '../shared/scroll-to-me.directive';
     selector: 'thda-story',
     templateUrl: './story-stamp.component.html',
     styleUrls: ['./story-stamp.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [RouterLinkActive, NgClass, RouterLink, ScrollToMeDirective]
 })
 

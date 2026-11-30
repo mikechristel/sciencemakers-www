@@ -1,4 +1,4 @@
-﻿import { Component, OnInit, inject, ChangeDetectorRef, signal } from '@angular/core';
+﻿import { Component, OnInit, inject, ChangeDetectorRef, signal, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntil } from "rxjs/operators";
 
 import { HistoryMakerService } from '../historymakers/historymaker.service';
@@ -23,6 +23,7 @@ import { BiographyStampComponent } from '../biography-stamp/biography-stamp.comp
     selector: 'thda-home',
     templateUrl: './home.component.html',
     styleUrls: ['./home.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FocusMeDirective, SearchFormComponent, BiographyStampComponent]
 })
 export class HomeComponent extends BaseComponent implements OnInit {

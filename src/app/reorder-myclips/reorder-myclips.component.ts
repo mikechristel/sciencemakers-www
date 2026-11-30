@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChildren, viewChild, QueryList, ElementRef, inject, ChangeDetectorRef, signal } from '@angular/core';
+import { Component, OnInit, ViewChildren, viewChild, QueryList, ElementRef, inject, ChangeDetectorRef, signal, ChangeDetectionStrategy } from '@angular/core';
 
 import { ActivatedRoute, Router } from '@angular/router';
 import { takeUntil } from "rxjs/operators";
@@ -21,6 +21,7 @@ import { FocusMeDirective } from '../shared/focus-me.directive';
     selector: 'thda-settings',
     templateUrl: './reorder-myclips.component.html',
     styleUrls: ['./reorder-myclips.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FocusMeDirective, CdkDropListGroup, CdkDropList, CdkDrag]
 })
 export class ReorderMyClipsComponent extends BaseComponent implements OnInit {

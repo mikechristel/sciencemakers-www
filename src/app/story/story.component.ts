@@ -1,4 +1,4 @@
-﻿import { Component, OnInit, ElementRef, inject, viewChild, ChangeDetectorRef } from '@angular/core';
+﻿import { Component, OnInit, ElementRef, inject, viewChild, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Params, Router, RouterLinkActive, RouterLink } from '@angular/router';
 import { takeUntil } from "rxjs/operators";
 
@@ -32,6 +32,7 @@ import { MyVideoComponent } from '../shared/my-video/my-video.component'; // use
     selector: 'thmda-story',
     templateUrl: './story.component.html',
     styleUrls: ['./story.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FocusMeDirective, MyVideoComponent, RouterLinkActive, RouterLink]
 })
 export class StoryComponent extends BaseComponent implements OnInit {

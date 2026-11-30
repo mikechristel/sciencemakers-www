@@ -1,4 +1,4 @@
-import { Component, Input, input } from '@angular/core';
+import { Component, Input, input, ChangeDetectionStrategy } from '@angular/core';
 // NOTE: Input is original, input new but "ng generate @angular/core:signal-input-migration" (March 2025) could not fully remove Input: both needed from the core.
 
 import { BriefBio } from '../historymakers/brief-bio';
@@ -11,6 +11,7 @@ import { ScrollToMeDirective } from '../shared/scroll-to-me.directive';
     selector: 'thda-bio-res',
     templateUrl: './biography-result-stamp.component.html',
     styleUrls: ['./biography-result-stamp.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [RouterLinkActive, NgClass, RouterLink, ScrollToMeDirective, DatePipe]
 })
 

@@ -1,7 +1,7 @@
 ﻿// 2026 NOTE with Angular 21 update and especially update of Grid/List/Map to a radiogroup for accessibility improvement:
 // instead of two booleans, cardView and textView, now have one viewStateSignal that is one of AsGrid, AsList, AsMap.
 
-import { Component, OnInit, ElementRef, inject, viewChild, ChangeDetectorRef, signal } from '@angular/core';
+import { Component, OnInit, ElementRef, inject, viewChild, ChangeDetectorRef, signal, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntil } from "rxjs/operators";
 
 import { ActivatedRoute, Router, Params } from '@angular/router';
@@ -50,6 +50,7 @@ import { SearchFormComponent } from '../shared/search-form/search-form.component
     selector: 'my-storyset',
     templateUrl: './storyset.component.html',
     styleUrls: ['./storyset.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FocusMeDirective, MyPanelComponent, FormsModule, NgClass, StoryStampComponent, USMapComponent, NgPlural, NgPluralCase, SearchFormComponent]
 })
 export class StorySetComponent extends BaseComponent implements OnInit {

@@ -1,4 +1,4 @@
-﻿import { Component, ViewChild, ElementRef, OnInit, OnDestroy, inject, ChangeDetectorRef, signal } from '@angular/core';
+﻿import { Component, ViewChild, ElementRef, OnInit, OnDestroy, inject, ChangeDetectorRef, signal, ChangeDetectionStrategy } from '@angular/core';
 
 import { Router } from '@angular/router';
 import { takeUntil } from "rxjs/operators";
@@ -29,6 +29,7 @@ import { MyPanelComponent } from '../shared/my-panel/my-panel.component'; // use
     selector: 'thda-tag',
     templateUrl: './tag.component.html',
     styleUrls: ['./tag.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FocusMeDirective, MyPanelComponent, NgClass]
 })
 export class TagComponent extends BaseComponent implements OnInit, OnDestroy {

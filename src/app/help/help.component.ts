@@ -1,4 +1,4 @@
-﻿import { Component, OnInit, inject } from '@angular/core';
+﻿import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 
 import { ActivatedRoute, Router, Params, RouterLink, RouterLinkActive } from '@angular/router';
 
@@ -14,6 +14,7 @@ import { FocusMeDirective } from '../shared/focus-me.directive'; // used to read
     selector: 'thda-help',
     templateUrl: './help.component.html',
     styleUrls: ['./help.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FocusMeDirective, RouterLink, RouterLinkActive]
 })
 export class HelpComponent extends ThinBaseComponent implements OnInit {

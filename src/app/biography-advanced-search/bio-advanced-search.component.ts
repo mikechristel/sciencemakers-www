@@ -1,4 +1,4 @@
-import { Component, OnInit, AfterViewChecked, inject, viewChild } from '@angular/core';
+import { Component, OnInit, AfterViewChecked, inject, viewChild, ChangeDetectionStrategy } from '@angular/core';
 
 import { TitleManagerService } from '../shared/title-manager.service';
 
@@ -16,6 +16,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router'; // used to read 
     selector: 'thda-bio-advs',
     templateUrl: './bio-advanced-search.component.html',
     styleUrls: ['./bio-advanced-search.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FocusMeDirective, SearchFormComponent, RouterLink, RouterLinkActive]
 })
 export class BiographyAdvancedSearchComponent extends ThinBaseComponent implements OnInit, AfterViewChecked {

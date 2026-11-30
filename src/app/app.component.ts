@@ -1,4 +1,4 @@
-﻿import { Component, ElementRef, inject, viewChild, ChangeDetectorRef }       from '@angular/core';
+﻿import { Component, ElementRef, inject, viewChild, ChangeDetectorRef, ChangeDetectionStrategy }       from '@angular/core';
 import { Router, NavigationEnd, RouterLinkActive, RouterLink } from '@angular/router';
 
 import { FeedbackService } from './feedback/feedback.service';
@@ -29,6 +29,7 @@ import { Nullable } from './app.global-state'; // for Nullable type
     selector: 'my-app',
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [RouterLinkActive, RouterLink, AppContentsComponent, CdkTrapFocus, FormsModule, CdkCopyToClipboard]
 })
 

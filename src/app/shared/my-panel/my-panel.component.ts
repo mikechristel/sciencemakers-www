@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter, input } from '@angular/core';
+import { Component, Output, EventEmitter, input, ChangeDetectionStrategy } from '@angular/core';
 import { BaseComponent } from '../base.component';
 import { NgClass } from '@angular/common';
 import { FocusMeDirective } from '../focus-me.directive';
@@ -18,6 +18,7 @@ import { FocusMeDirective } from '../focus-me.directive';
     selector: 'my-panel',
     templateUrl: './my-panel.component.html',
     styleUrls: ['./my-panel.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [NgClass, FocusMeDirective]
 })
 

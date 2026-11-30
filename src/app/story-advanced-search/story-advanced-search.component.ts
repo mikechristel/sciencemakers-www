@@ -1,4 +1,4 @@
-import { Component, OnInit, AfterViewChecked, inject, viewChild, signal } from '@angular/core';
+import { Component, OnInit, AfterViewChecked, inject, viewChild, signal, ChangeDetectionStrategy } from '@angular/core';
 
 import { ActivatedRoute, Params, RouterLink, RouterLinkActive } from '@angular/router';
 
@@ -18,6 +18,7 @@ import { FocusMeDirective } from '../shared/focus-me.directive';
     selector: 'thda-story-advs',
     templateUrl: './story-advanced-search.component.html',
     styleUrls: ['./story-advanced-search.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FocusMeDirective, SearchFormComponent, RouterLink, RouterLinkActive]
 })
 export class StoryAdvancedSearchComponent extends BaseComponent implements OnInit, AfterViewChecked {

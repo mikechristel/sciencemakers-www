@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 
 import { ActivatedRoute, Router, Params, RouterLink, RouterLinkActive } from '@angular/router';
 import { takeUntil } from "rxjs/operators";
@@ -15,6 +15,7 @@ import { FormsModule } from '@angular/forms';
     selector: 'thda-settings',
     templateUrl: './user-settings.component.html',
     styleUrls: ['./user-settings.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FocusMeDirective, RouterLink, RouterLinkActive, FormsModule]
 })
 export class UserSettingsComponent extends BaseComponent implements OnInit {

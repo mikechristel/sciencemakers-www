@@ -1,4 +1,4 @@
-import { Component, OnInit, ElementRef, Pipe, PipeTransform, EventEmitter, Output, inject, input, viewChild, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ElementRef, Pipe, PipeTransform, EventEmitter, Output, inject, input, viewChild, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { takeUntil } from "rxjs/operators";
 
@@ -21,6 +21,7 @@ import { NgClass } from '@angular/common';
     selector: 'search-form',
     templateUrl: './search-form.component.html',
     styleUrls: ['./search-form.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FormsModule, NgClass]
 })
 

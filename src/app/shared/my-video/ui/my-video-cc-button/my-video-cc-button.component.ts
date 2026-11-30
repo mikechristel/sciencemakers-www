@@ -1,4 +1,4 @@
-import { Component, EventEmitter, HostListener, Input, Output, input } from "@angular/core";
+import { Component, EventEmitter, HostListener, Input, Output, input, ChangeDetectionStrategy } from "@angular/core";
 
 
 // CREDIT: strongly inspired by mat-video: https://github.com/nkoehler/mat-video
@@ -6,6 +6,7 @@ import { Component, EventEmitter, HostListener, Input, Output, input } from "@an
     selector: "my-video-cc-button",
     templateUrl: "./my-video-cc-button.component.html",
     styleUrls: ["./my-video-cc-button.component.scss"],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: []
 })
 

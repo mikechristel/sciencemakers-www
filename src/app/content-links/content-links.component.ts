@@ -1,4 +1,4 @@
-import { Component, OnInit, ElementRef, AfterViewChecked, inject, viewChild, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ElementRef, AfterViewChecked, inject, viewChild, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntil } from "rxjs/operators";
 
 import { ActivatedRoute, Router, Params } from '@angular/router';
@@ -19,6 +19,7 @@ import { UserSettingsManagerService } from '../user-settings/user-settings-manag
     selector: 'thda-content-links',
     templateUrl: './content-links.component.html',
     styleUrls: ['./content-links.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: []
 })
 export class ContentLinksComponent extends BaseComponent implements OnInit, AfterViewChecked {

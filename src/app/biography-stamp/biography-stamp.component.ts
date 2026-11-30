@@ -1,4 +1,4 @@
-﻿import { Component, Output, EventEmitter, Inject, input } from '@angular/core';
+﻿import { Component, Output, EventEmitter, Inject, input, ChangeDetectionStrategy } from '@angular/core';
 import { BriefBio } from '../historymakers/brief-bio';
 import { environment } from '../../environments/environment';
 import { RouterLinkActive, RouterLink } from '@angular/router';
@@ -8,6 +8,7 @@ import { ScrollToMeDirective } from '../shared/scroll-to-me.directive';
     selector: 'thda-bio',
     templateUrl: './biography-stamp.component.html',
     styleUrls: ['./biography-stamp.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [RouterLinkActive, RouterLink, ScrollToMeDirective]
 })
 

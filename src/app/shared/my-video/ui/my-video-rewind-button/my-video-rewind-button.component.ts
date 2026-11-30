@@ -1,8 +1,9 @@
-import { Component, EventEmitter, Output } from "@angular/core";
+import { Component, EventEmitter, Output, ChangeDetectionStrategy } from "@angular/core";
 
 @Component({
     selector: "my-video-rewind-button",
     templateUrl: "./my-video-rewind-button.component.html",
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ["./my-video-rewind-button.component.scss"]
 })
 

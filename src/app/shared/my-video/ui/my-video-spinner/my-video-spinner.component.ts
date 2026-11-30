@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, Renderer2, inject, input } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, Renderer2, inject, input, ChangeDetectionStrategy } from "@angular/core";
 
 import { EventHandler } from "../../interfaces/event-handler.interface";
 import { EventService } from "../../services/event.service";
@@ -11,6 +11,7 @@ import { EventService } from "../../services/event.service";
     styleUrls: [
         "./my-video-spinner.component.scss"
     ],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: []
 })
 export class MyVideoSpinnerComponent implements AfterViewInit, OnDestroy {

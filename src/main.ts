@@ -3,7 +3,7 @@ import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
 import { provideRouter } from '@angular/router';
 
 import { environment } from './environments/environment';
-import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { AuthInterceptor } from './app/auth/auth.interceptor';
 import { Title, BrowserModule, bootstrapApplication } from '@angular/platform-browser';
 import { TitleManagerService } from './app/shared/title-manager.service';
@@ -100,7 +100,7 @@ if (_browserTestsPassed) {
         USMapManagerService,
         StoryPlayLogService,
         GlobalState,
-        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClient(withXhr(), withInterceptorsFromDi()),
         provideBrowserGlobalErrorListeners()
     ]
 })

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 
 import { ActivatedRoute, Router, Params, RouterLinkActive, RouterLink } from '@angular/router';
 
@@ -12,6 +12,7 @@ import { FocusMeDirective } from '../../shared/focus-me.directive';
     selector: 'thda-help-playlist',
     templateUrl: './help-playlist.component.html',
     styleUrls: ['../help.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FocusMeDirective, RouterLinkActive, RouterLink]
 })
 export class HelpPlaylistComponent extends ThinBaseComponent implements OnInit {
